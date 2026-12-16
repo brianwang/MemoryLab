@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MemoryLab · 收缩压与认知测验表现</title>
+<style>
+:root{color-scheme:light dark}body{background:light-dark(#f4f4ef,#11191a);color:light-dark(#263e42,#e5eeef);font:15px/1.8 system-ui,sans-serif;margin:0}main{max-width:740px;margin:4vh auto;padding:0 10px}article{padding:12px 16px}article h3{margin:10px 0 5px}article p{margin:0 0 12px}a{color:light-dark(#006c61,#71ddcc);text-underline-offset:4px;font-size:14px;margin-right:14px}
+</style>
+<main>
+<section id="memory-study" lang="zh-CN">
+  <header>
+    <svg width="36" height="34" viewBox="0 0 36 34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+      <path d="M2 22C5 22 5 6 11 6S17 28 23 28 30 12 34 12"/>
+      <path opacity=".55" d="M2 13C5 13 5 28 11 28S17 6 23 6 30 22 34 22"/>
+    </svg>
+    <b>MemoryLab</b><span>研究手记　 /　001</span>
+  </header>
+  <div class="sheet">
+    <small>美国 NHANES　·　2011–2014　·　60 岁及以上</small>
+    <h2>收缩压与认知测验表现</h2>
+    <div class="choose" role="group" aria-label="选择认知测验">
+      <button type="button" data-code="CFDCSR" aria-pressed="true">延迟回忆</button>
+      <button type="button" data-code="CFDDS" aria-pressed="false">数字符号替换</button>
+    </div>
+    <div aria-live="polite">
+      <div class="measure">收缩压每高 10 mmHg 对应的平均分差<span id="ml-n"></span></div>
+      <div id="ml-lines"></div>
+      <div class="axis" aria-hidden="true"></div>
+    </div>
+    <div class="key">点为估计值，横线为 95% 置信区间</div>
+    <label><input type="checkbox" id="ml-repeat"> 仅纳入至少有两次收缩压读数的人</label>
+    <details>
+      <summary>调整了哪些因素？</summary>
+      <div>同一测验的两行使用相同的受访者。调整模型考虑年龄、性别、教育程度和调查周期。两个模型都使用体检抽样权重，置信区间通过泰勒线性化法估算。</div>
+    </details>
+    <footer>横断面研究　·　不能据此推断降压效果或个人患病风险</footer>
+  </div>
+</section>
+<style>
+#memory-study{--paper:light-dark(#fffefa,#1b2223);--ink:light-dark(#172d30,#f3f5f2);--dim:light-dark(#526766,#b3c2c1);--rule:light-dark(#d8dfdc,#3a4847);--tint:light-dark(#edf2ec,#283432);--sea:light-dark(#006c61,#71ddcc);--slate:light-dark(#635e80,#c0b3e6);background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:18px;font:14px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow:hidden;container-type:inline-size}
+#memory-study *{box-sizing:border-box}
+#memory-study header,#memory-study .sheet{padding:18px clamp(15px,4cqw,32px)}
+#memory-study header{border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:9px;color:var(--sea);padding-block:13px}
+#memory-study b{font:bold 23px Georgia,serif;letter-spacing:-.9px;color:var(--ink)}
+#memory-study header span{font-size:12px;color:var(--dim);margin-left:10px}
+#memory-study small{font-size:12px;letter-spacing:.02em;color:var(--dim)}
+#memory-study h2{font-size:clamp(20px,4cqw,26px);font-weight:650;line-height:1.35;letter-spacing:-.025em;margin:6px 0 16px}
+#memory-study .choose{display:flex;gap:3px;padding:3px;background:var(--tint);border-radius:10px;width:fit-content}
+#memory-study button{font:inherit;flex:1 0 auto;border:none;border-radius:8px;padding:8px 14px;background:transparent;color:var(--dim);cursor:pointer}
+#memory-study button[aria-pressed=true]{font-weight:600;background:var(--sea);color:var(--paper)}
+#memory-study .measure,#memory-study .caption{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:3px 9px}
+#memory-study .measure{margin:20px 0 9px;font-weight:600}
+#memory-study .measure span,#memory-study .ci,#memory-study .axis,#memory-study .key,#memory-study footer{color:var(--dim);font-size:12px;font-weight:400}
+#memory-study .caption{color:var(--series);font-weight:600;padding:5px 0 0}
+#memory-study .caption strong{font-size:17px}
+#memory-study .band,#memory-study .axis{position:relative;margin-inline:8px}
+#memory-study .band{height:36px;background:linear-gradient(var(--rule),var(--rule)) center / 100% 1px no-repeat}
+#memory-study .band:after{content:"";position:absolute;inset:0 0 0 auto;border-right:1px dashed var(--dim)}
+#memory-study .whisker{position:absolute;top:16px;height:4px;background:var(--series);border-radius:5px}
+#memory-study .dot{position:absolute;top:11px;width:14px;height:14px;transform:translateX(-50%);background:var(--series);border-radius:50%}
+#memory-study .axis{height:23px}
+#memory-study .axis span{position:absolute;transform:translateX(-50%)}
+#memory-study .axis span:first-child{transform:translateX(-20%)}
+#memory-study .key{margin:4px 0 12px}
+#memory-study label,#memory-study summary{min-height:44px;cursor:pointer}
+#memory-study label{display:flex;align-items:center;gap:7px;border-top:1px solid var(--rule)}
+#memory-study input{accent-color:var(--sea);width:16px;height:16px;flex:none;margin:0}
+#memory-study summary{padding:10px 0;color:var(--sea);font-weight:550}
+#memory-study details div{color:var(--dim);margin:0 0 12px}
+#memory-study footer{border-top:1px solid var(--rule);padding-top:12px}
+@container(max-width:415px){#memory-study .ci{width:100%}#memory-study header span{display:none}#memory-study .choose{width:100%}#memory-study button{padding:10px 6px}#memory-study .measure span{width:100%}}
+</style>
+<script>
+(() => {
+  const root = document.getElementById('memory-study');
+  const rows = [{"outcome": "CFDCSR", "min_reads": 1, "adjusted": false, "n": 3025, "beta": -0.136856, "low": -0.184892, "high": -0.08882}, {"outcome": "CFDCSR", "min_reads": 2, "adjusted": false, "n": 3017, "beta": -0.140025, "low": -0.191624, "high": -0.088427}, {"outcome": "CFDDS", "min_reads": 1, "adjusted": false, "n": 2920, "beta": -1.492221, "low": -1.982777, "high": -1.001664}, {"outcome": "CFDDS", "min_reads": 2, "adjusted": false, "n": 2913, "beta": -1.506012, "low": -2.005147, "high": -1.006876}, {"outcome": "CFDCSR", "min_reads": 1, "adjusted": true, "n": 3025, "beta": -0.058007, "low": -0.110629, "high": -0.005385}, {"outcome": "CFDCSR", "min_reads": 2, "adjusted": true, "n": 3017, "beta": -0.060465, "low": -0.114752, "high": -0.006177}, {"outcome": "CFDDS", "min_reads": 1, "adjusted": true, "n": 2920, "beta": -0.684243, "low": -1.046573, "high": -0.321913}, {"outcome": "CFDDS", "min_reads": 2, "adjusted": true, "n": 2913, "beta": -0.676857, "low": -1.034465, "high": -0.319249}];
+  const buttons = [...root.querySelectorAll('button')];
+  const check = root.querySelector('input');
+  const get = selector => root.querySelector(selector);
+  const fmt = value => value.toFixed(3).replace('-', '−');
+  let code;
+  function draw(){
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.code===code)));
+    const shown = rows.filter(d=>d.outcome===code && d.min_reads===(check.checked?2:1));
+    const span = code==='CFDCSR' ? 0.2 : 2.2;
+    const pct = v=> (1+v/span)*100+'%';
+    get('#ml-n').textContent=shown[0].n.toLocaleString('en-US')+' 人';
+    get('#ml-lines').innerHTML=shown.map(d=>
+      '<div style="--series:var(--'+(d.adjusted?'sea':'slate')+')">'+
+      '<div class="caption"><span>'+(d.adjusted?'调整后':'未调整')+'　<strong>'+fmt(d.beta)+'</strong></span>'+
+      '<span class="ci">95% CI　'+fmt(d.low)+' 至 '+fmt(d.high)+'</span></div>'+
+      '<div class="band" aria-hidden="true"><i class="whisker" style="left:'+pct(d.low)+';width:'+((d.high-d.low)*100/span)+'%"></i>'+
+      '<i class="dot" style="left:'+pct(d.beta)+'"></i></div></div>').join('');
+    get('.axis').innerHTML = [0,1,2,3,4].map(i=>'<span style="left:'+25*i+'%">'+(i===4?'0':'−'+(span*(4-i)/4).toFixed(2))+'</span>').join('');
+  }
+  function restore(){
+    const state=window.openai?.widgetState?.modelContent;
+    code=state?.outcome==='CFDDS'?'CFDDS':'CFDCSR';
+    check.checked=state?.repeat===true;
+    draw();
+  }
+  function change(){
+    draw();
+    window.openai?.setWidgetState?.({modelContent:{outcome:code,repeat:check.checked},privateContent:null})?.catch(()=>{});
+  }
+  buttons.forEach(b=>b.addEventListener('click',()=>{code=b.dataset.code;change()}));
+  check.addEventListener('change',change);
+  window.addEventListener('openai:set_globals',restore);
+  restore();
+})();
+</script>
+
+<article>
+<h3>怎样读这张图？</h3>
+<p>在同一次调查中，收缩压较高的人平均测验得分较低。考虑年龄、性别、教育程度和调查周期后，两项测验的估计分差都缩小了。切换测验时，横轴刻度和分数单位会随之改变。</p>
+<p>延迟回忆统计答对的词数，数字符号替换统计正确匹配数。两项测验的受访者有重合，人数不能相加。调查没有跟踪同一个人的记忆如何随时间变化，也没有测量降压治疗对阿尔茨海默病发病率的影响。</p>
+<h3>数据与方法</h3>
+<p>美国 NHANES 2011–2014 年公开调查。每人取同次体检内有效收缩压读数的平均数。勾选图下选项，可查看排除仅有一次读数的人后结果是否稳定。图表只读取汇总结果，离线可用。</p>
+<a href="https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/CFQ_H.htm">认知测验说明 ↗</a>
+<a href="https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/BPX_H.htm">血压测量说明 ↗</a>
+<a href="https://wwwn.cdc.gov/nchs/nhanes/tutorials/varianceestimation.aspx">抽样方差计算 ↗</a>
+</article></main></html>
